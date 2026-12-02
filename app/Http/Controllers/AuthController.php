@@ -19,7 +19,7 @@ class AuthController extends Controller
             'password' => 'required|string',
         ]);
 
-        // Login memakai name + password (tidak ada email)
+        // Login 
         if (Auth::attempt($credentials)) {
             $request->session()->regenerate();
             return redirect()->intended(route('servis.index'));

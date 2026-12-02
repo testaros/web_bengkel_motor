@@ -21,12 +21,8 @@ Route::middleware('guest')->group(function () {
 Route::middleware('auth')->group(function () {
     Route::post('/logout', [AuthController::class, 'logout'])->name('logout');
 
-    // resource = index, create, store, edit, update, destroy sekaligus
     Route::resource('pelanggan', PelangganController::class)->except('show');
     Route::resource('motor', MotorController::class)->except('show');
     Route::resource('pembayaran', PembayaranController::class)->except('show');
-
-    // parameters(): Laravel mengubah "servis" menjadi "servi" (dianggap jamak bahasa Inggris),
-    // sehingga route model binding gagal. Nama parameter dipaksa tetap "servis".
     Route::resource('servis', ServisController::class)->except('show')->parameters(['servis' => 'servis']);
 });

@@ -6,7 +6,6 @@ use Illuminate\Foundation\Auth\User as Authenticatable;
 
 class User extends Authenticatable
 {
-    // Tabel tidak punya created_at/updated_at
     public $timestamps = false;
 
     // Tabel users hanya punya name & password
