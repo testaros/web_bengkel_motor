@@ -7,7 +7,7 @@ use App\Http\Controllers\PembayaranController;
 use App\Http\Controllers\ServisController;
 use Illuminate\Support\Facades\Route;
 
-Route::redirect('/', '/servis');
+Route::redirect('/', '/register');
 
 // Hanya untuk yang BELUM login
 Route::middleware('guest')->group(function () {
